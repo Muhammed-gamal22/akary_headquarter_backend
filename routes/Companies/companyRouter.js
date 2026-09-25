@@ -2,16 +2,17 @@ const express = require('express');
 const { addCompany, getCompanies, getCompany, deleteCompany, getLatestCompany,
     getCompanyStatus, updateCompany, updateCompanyStatus, getCompanyPackages, createUser, getUsers } = require('../../controller/Companies/companyController');
 const companyRouter = express.Router();
+const { protect } = require("../../controller/Headquarter/headquarterController")
 const companyPackagesRouter = express.Router();
 const companyStatusRouter = express.Router();
-companyRouter.route("/get-latest").
-    get(getLatestCompany, getCompanies);
-companyPackagesRouter.route("/").get(getCompanyPackages);
-companyRouter.route("/").post(addCompany).get(getCompanies);
-companyRouter.route("/:id").get(getCompany).delete(deleteCompany).patch(updateCompany).patch(updateCompanyStatus);
-companyStatusRouter.route("/").get(getCompanyStatus)
-companyRouter.route("/users").post(createUser)
-companyRouter.route("/:id/users").get(getUsers)
+companyRouter.route("/get-public-companies").get(getCompanies)
+companyRouter.route("/get-latest").get(protect, getLatestCompany, getCompanies);
+companyPackagesRouter.route("/").get(protect, getCompanyPackages);
+companyRouter.route("/").post(protect, addCompany).get(protect, getCompanies);
+companyRouter.route("/:id").get(protect, getCompany).delete(protect, deleteCompany).patch(protect, updateCompany).patch(protect, updateCompanyStatus);
+companyStatusRouter.route("/").get(protect, getCompanyStatus)
+companyRouter.route("/users").post(protect, createUser)
+companyRouter.route("/:id/users").get(protect, getUsers)
 module.exports = {
     companyRouter,
     companyStatusRouter,

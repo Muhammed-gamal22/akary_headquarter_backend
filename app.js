@@ -22,7 +22,7 @@ app.use(cors());
 app.use("/headquarters", userRouter)
 app.use("/invoices", protect, invoiceRouter)
 app.use("/announcements", protect, announcementsRouter)
-app.use("/companies", protect, companyRouter);
+app.use("/companies", companyRouter);
 app.use("/packages", protect, companyPackagesRouter)
 app.use("/status", protect, companyStatusRouter)
 app.use("/all-packages", protect, packagesRouter)
