@@ -148,6 +148,68 @@ exports.getCompanyPackages = catchAsync(async (req, res) => {
     })
 })
 
+exports.companyUserLogin = catchAsync(async (req, res, next) => {
+    const { user_email, user_password } = req.body;
+
+    if (!user_email || !user_password) {
+        return next(
+            new AppError("Email and password are required", 400)
+        );
+    }
+
+    const companyUser = await CompanyUser
+        .findOne({
+            user_email: user_email.toLowerCase().trim(),
+        })
+        .select("+user_password");
+
+    if (!companyUser) {
+        return next(
+            new AppError("Invalid email or password", 401)
+        );
+    }
+
+    if (!companyUser.user_password) {
+        return next(
+            new AppError("Password is not set for this user", 400)
+        );
+    }
+
+    const isPasswordCorrect = await bcrypt.compare(
+        user_password,
+        companyUser.user_password
+    );
+
+    if (!isPasswordCorrect) {
+        return next(
+            new AppError("Invalid email or password", 401)
+        );
+    }
+
+    const token = jwt.sign(
+        {
+            id: companyUser._id,
+            user_email: companyUser.user_email,
+            role: companyUser.user_role,
+        },
+        process.env.USER_COMPANY_JWT_SECRET,
+        {
+            expiresIn:
+                process.env.USER_COMPANY_JWT_EXPIRES_IN,
+        }
+    );
+
+    const userData = companyUser.toObject();
+
+    delete userData.user_password;
+
+    res.status(200).json({
+        status: "success",
+        token,
+        companyUser: userData,
+    });
+});
+
 exports.createUser = catchAsync(async (req, res, next) => {
     const { user_email, user_password, company_id } = req.body
     const exists = await CompanyUser.findOne({
