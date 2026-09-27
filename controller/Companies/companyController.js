@@ -19,6 +19,20 @@ exports.addCompany = catchAsync(async (req, res) => {
         }
     })
 })
+exports.registerCompany = catchAsync(async (req, res) => {
+    const company = await Company.create(req.body);
+    await CompanyUser.create({
+        user_email: req.body.email,
+        user_password: req.body.user_password,
+        user_name: `${company.name} Owner`,
+        company_id: company._id
+    })
+    res.status(201).json({
+        data: {
+            company
+        }
+    })
+})
 exports.getLatestCompany = async (req, res, next) => {
     req.query.limit = "1"
     next()
