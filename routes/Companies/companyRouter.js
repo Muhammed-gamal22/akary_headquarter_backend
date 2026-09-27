@@ -8,6 +8,7 @@ const companyStatusRouter = express.Router();
 companyRouter.route("/get-public-companies").get(getCompanies)
 companyRouter.route("/get-latest").get(protect, getLatestCompany, getCompanies);
 companyPackagesRouter.route("/").get(protect, getCompanyPackages);
+companyPackagesRouter.route("/public").get(getCompanyPackages)
 companyRouter.route("/").post(protect, addCompany).get(protect, getCompanies);
 companyRouter.route("/register-company").post(registerCompany)
 companyRouter.route("/login").post(companyUserLogin)

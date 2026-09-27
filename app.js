@@ -23,7 +23,7 @@ app.use("/headquarters", userRouter)
 app.use("/invoices", protect, invoiceRouter)
 app.use("/announcements", protect, announcementsRouter)
 app.use("/companies", companyRouter);
-app.use("/packages", protect, companyPackagesRouter)
+app.use("/packages", companyPackagesRouter)
 app.use("/status", companyStatusRouter)
 app.use("/all-packages", protect, packagesRouter)
 app.use("/statics", protect, staticsRouter)
