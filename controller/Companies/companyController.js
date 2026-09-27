@@ -4,6 +4,7 @@ const Package = require('../../models/Packages/Package');
 const catchAsync = require('../../utils/catchAsync');
 const AppError = require('../../utils/appError');
 const bcrypt = require("bcryptjs");
+const jwt = require("jsonwebtoken");
 exports.addCompany = catchAsync(async (req, res) => {
     const company = await Company.create(req.body);
     await CompanyUser.create({
