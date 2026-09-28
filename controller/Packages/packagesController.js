@@ -1,8 +1,8 @@
 const Package = require('../../models/Packages/Package');
 const catchAsync = require('../../utils/catchAsync');
 
-exports.getAllPackages =  catchAsync(async (req, res) => {
-   const packages = await Package.find();
+exports.getAllPackages = catchAsync(async (req, res) => {
+    const packages = await Package.find();
     res.status(200).json({
         status: 'success',
         data: packages

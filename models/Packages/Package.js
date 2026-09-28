@@ -10,11 +10,11 @@ const packageSchema = new mongoose.Schema({
         required: [true, 'Package price is required']
     },
     number_of_users: {
-        type: Number,
+        type: String,
         required: [true, 'Number of users is required']
     },
     number_of_properties: {
-        type: Number,
+        type: String,
         required: [true, 'Number of properties is required']
     },
     features: {
