@@ -25,7 +25,7 @@ app.use("/announcements", protect, announcementsRouter)
 app.use("/companies", companyRouter);
 app.use("/packages", companyPackagesRouter)
 app.use("/status", companyStatusRouter)
-app.use("/all-packages", protect, packagesRouter)
+app.use("/all-packages", packagesRouter)
 app.use("/statics", protect, staticsRouter)
 
 app.use((req, res, next) => {
