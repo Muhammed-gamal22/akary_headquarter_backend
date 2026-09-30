@@ -13,6 +13,7 @@ companyPackagesRouter.route("/public").get(getCompanyPackages)
 companyRouter.route("/").post(protect, addCompany).get(protect, getCompanies);
 companyRouter.route("/register-company").post(registerCompany)
 companyRouter.route("/login").post(companyUserLogin)
+
 companyRouter.route("/:id").get(protect, getCompany).delete(protect, deleteCompany).patch(protect, updateCompany).patch(protect, updateCompanyStatus);
 companyStatusRouter.route("/").get(protect, getCompanyStatus)
 companyStatusRouter.route("/public").get(getCompanyStatus)
