@@ -6,6 +6,7 @@ const companyRouter = express.Router();
 const { protect } = require("../../controller/Headquarter/headquarterController")
 const companyPackagesRouter = express.Router();
 const companyStatusRouter = express.Router();
+companyRouter.route("/platform-statics").get(getPlatformStatics)
 companyRouter.route("/get-public-companies").get(getCompanies)
 companyRouter.route("/get-latest").get(protect, getLatestCompany, getCompanies);
 companyPackagesRouter.route("/").get(protect, getCompanyPackages);
@@ -18,7 +19,7 @@ companyStatusRouter.route("/").get(protect, getCompanyStatus)
 companyStatusRouter.route("/public").get(getCompanyStatus)
 companyRouter.route("/users").post(protect, createUser)
 companyRouter.route("/:id/users").get(protect, getUsers)
-companyRouter.route("/platform-statics").get(getPlatformStatics)
+
 module.exports = {
     companyRouter,
     companyStatusRouter,
