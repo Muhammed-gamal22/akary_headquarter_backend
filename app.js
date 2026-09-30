@@ -7,7 +7,6 @@ const packagesRouter = require("./routes/Packages/packagesRouter")
 const announcementsRouter = require("./routes/Announcements/announcementRouter")
 const staticsRouter = require("./routes/Statics/staticsRouter")
 const userRouter = require("./routes/Headquarter/hqRouter")
-const companiesRouter = require("./routes")
 const { protect } = require("./controller/Headquarter/headquarterController")
 const app = express();
 const cors = require("cors");
