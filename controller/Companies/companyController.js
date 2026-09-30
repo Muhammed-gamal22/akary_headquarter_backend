@@ -275,9 +275,10 @@ exports.getUsers = catchAsync(async (req, res, next) => {
 })
 exports.getPlatformStatics = catchAsync(async (req, res, next) => {
     const count = await Company.countDocuments();
+    const resData = await axios.get(`${Dashboard_Url}/companies/all`)
     res.status(200).json({
         status: "success",
-        count
+        resData
     });
 })
 
