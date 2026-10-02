@@ -1,14 +1,12 @@
-const app = require('./app');
+
 const mongoose = require('mongoose');
 const dotenv = require('dotenv');
 const dns = require('dns');
 const connectDB = require('./utils/db');
-
 dns.setDefaultResultOrder("ipv4first");
 dns.setServers(["8.8.8.8", "1.1.1.1"]);
-
 dotenv.config({ path: './config.env' });
-
+const app = require('./app');
 const port = process.env.PORT || 8000;
 
 connectDB();

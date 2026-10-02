@@ -6,7 +6,7 @@ const AppError = require('../../utils/appError');
 const bcrypt = require("bcryptjs");
 const jwt = require("jsonwebtoken");
 const axios = require("axios")
-const Dashboard_Url = process.env.COMPANY_DASHBOAD_URL
+const Dashboard_Url = process.env.COMPANY_DASHBOARD_URL
 exports.addCompany = catchAsync(async (req, res) => {
     const company = await Company.create(req.body);
     await CompanyUser.create({
@@ -274,12 +274,19 @@ exports.getUsers = catchAsync(async (req, res, next) => {
     });
 })
 exports.getPlatformStatics = catchAsync(async (req, res, next) => {
-    const count = await Company.countDocuments();
-    const resData = await axios.get(`${Dashboard_Url}/companies/all`)
+    const companiesCount = await Company.countDocuments();
+    const { data } = await axios.get(
+        `${Dashboard_Url}/properties/all`
+    );
     res.status(200).json({
         status: "success",
-        resData
+        data: {
+            companiesCount,
+            propertiesCount: data.propertiesCount
+        }
     });
-})
+});
+
+
 
 
