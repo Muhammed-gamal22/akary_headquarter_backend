@@ -278,12 +278,19 @@ exports.getPlatformStatics = catchAsync(async (req, res, next) => {
     const { data } = await axios.get(
         `${Dashboard_Url}/properties/all`
     );
+    const allData = [
+        {
+            name: "شركة عقارية",
+            value: companiesCount
+        },
+        {
+            name: "عقار مُدار",
+            value: data.propertiesCount
+        }
+    ]
     res.status(200).json({
         status: "success",
-        data: {
-            companiesCount,
-            propertiesCount: data.propertiesCount
-        }
+        data: allData
     });
 });
 
