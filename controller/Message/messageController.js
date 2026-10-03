@@ -1,5 +1,5 @@
 const catchAsync = require("../../utils/catchAsync")
-const Message = require("../../models/Message/Message")
+const Message = require("../../models/Message/Message.js")
 
 exports.addMessage = catchAsync(async (req, res, next) => {
     const message = await Message.create(req.body);
