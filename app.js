@@ -8,6 +8,7 @@ const announcementsRouter = require("./routes/Announcements/announcementRouter")
 const staticsRouter = require("./routes/Statics/staticsRouter")
 const userRouter = require("./routes/Headquarter/hqRouter")
 const { protect } = require("./controller/Headquarter/headquarterController")
+const messagesRouter = require("./routes/Message/messageRouter")
 const app = express();
 const cors = require("cors");
 app.use(express.json());
@@ -19,6 +20,7 @@ app.use(cors());
 //     })
 //   );
 app.use("/headquarters", userRouter)
+app.use("/messages", messagesRouter)
 app.use("/invoices", protect, invoiceRouter)
 app.use("/announcements", protect, announcementsRouter)
 app.use("/companies", companyRouter);
